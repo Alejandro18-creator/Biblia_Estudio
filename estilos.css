@@ -1,0 +1,180 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f1e8;
+  color: #292820;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+  padding: 24px 16px;
+  background: #fffdf8;
+  border-bottom: 1px solid #d8d0c1;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+header p {
+  margin: 0;
+  color: #6c675d;
+}
+
+main {
+  width: 100%;
+  margin: 25px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+#lector {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #fffdf8;
+  border: 1px solid #ded7c9;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+main > section:last-child {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+main h2 {
+  font-size: 23px;
+}
+
+details {
+  margin-bottom: 8px;
+  background: #fffdf8;
+  border: 1px solid #ded7c9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+summary {
+  padding: 12px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+summary:hover {
+  background: #eee8dc;
+}
+
+.capitulos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #ded7c9;
+}
+
+.capitulos button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #c9beaa;
+  border-radius: 5px;
+  background: #f5f1e8;
+  color: #292820;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.capitulos button:hover {
+  background: #e3d7c1;
+}
+
+@media (max-width: 600px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+    padding: 0 10px;
+    gap: 16px;
+  }
+
+  #lector {
+    position: static;
+    order: 1;
+    width: 100%;
+    max-height: 60vh;
+  }
+
+  main > section:last-child {
+    order: 2;
+    width: 100%;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+}
+/* Lector bíblico y textos diarios relacionados */
+#panelLectura {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+#enlacesTextoDiario {
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+#enlacesTextoDiario[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #panelLectura {
+    grid-template-columns: 1fr;
+  }
+}
+/* Diseño independiente de textos diarios */
+main:has(#textoDiario) {
+  display: block;
+  width: min(900px, calc(100% - 32px));
+  margin: 32px auto;
+  padding: 0;
+}
+
+main:has(#textoDiario) #textoDiario {
+  background: #fffdf8;
+  border: 1px solid #ded7c9;
+  border-radius: 10px;
+  padding: 30px;
+}
+
+main:has(#textoDiario) #contenidoDiario {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+main:has(#textoDiario) #contenidoDiario h3 {
+  margin-top: 0;
+}
+
+main:has(#textoDiario) > p {
+  text-align: center;
+  margin-top: 24px;
+}

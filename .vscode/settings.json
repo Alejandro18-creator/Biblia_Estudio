@@ -1,0 +1,13 @@
+{
+  "files.watcherExclude": {
+    "**/fuente/nwt_S/**": true,
+    "**/fuente/nwt_S_extraido/**": true
+  },
+
+  "search.exclude": {
+    "**/fuente/nwt_S/**": true,
+    "**/fuente/nwt_S_extraido/**": true
+  },
+
+  "htmlhint.exclude": ["**/fuente/nwt_S/**", "**/fuente/nwt_S_extraido/**"]
+}

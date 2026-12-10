@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblia de estudio</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Biblia de estudio</h1>
+      <p>Traducción del Nuevo Mundo</p>
+    </header>
+
+    <main>
+      <section id="accesoTextoDiario">
+        <h2>Textos diarios</h2>
+        <a href="texto_diario.html">Abrir textos diarios</a>
+      </section>
+
+      <section id="lector">
+        <h2>Lectura bíblica</h2>
+
+        <div id="panelLectura">
+          <div id="textoBiblia">
+            Selecciona un libro y un capítulo para comenzar.
+          </div>
+
+          <aside id="enlacesTextoDiario" hidden>
+            <h3>Textos diarios relacionados</h3>
+            <p>Selecciona un capítulo para buscar sus referencias.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section>
+        <h2>Libros de la Biblia</h2>
+        <div id="listaLibros"></div>
+      </section>
+    </main>
+
+    <script src="biblia.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

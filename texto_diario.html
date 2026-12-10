@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textos diarios</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Textos diarios</h1>
+      <p>Examinemos las Escrituras diariamente</p>
+    </header>
+
+    <main>
+      <section id="textoDiario">
+        <h2>Texto diario 2017</h2>
+
+        <label for="fechaDiaria">Selecciona una fecha:</label>
+
+        <input
+          type="date"
+          id="fechaDiaria"
+          min="2017-01-01"
+          max="2017-12-31"
+          value="2017-01-01"
+        />
+
+        <div id="contenidoDiario">
+          Selecciona una fecha para consultar el texto diario.
+        </div>
+      </section>
+
+      <p>
+  <button type="button" onclick="history.back()">
+    ← Atrás
+  </button>
+
+  <a href="index.html">Volver a la Biblia</a>
+</p>
+
+    <script src="texto_diario.js"></script>
+  </body>
+</html>

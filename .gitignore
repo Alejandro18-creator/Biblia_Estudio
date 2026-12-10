@@ -1,0 +1,12 @@
+# Archivos originales y fuentes
+Originales/
+fuente/
+
+# Contenido pendiente de autorización para publicar
+biblia_completa.json
+textos_diarios/*.json
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
