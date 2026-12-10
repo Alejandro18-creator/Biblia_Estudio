@@ -6,16 +6,21 @@ const contenidoDiario = document.getElementById("contenidoDiario");
 let diasTextoDiario = [];
 
 async function cargarDatosDiarios() {
-  const respuesta = await fetch(
-    "textos_diarios/textos_diarios_2017_final.json",
-  );
+  const [respuesta2017, respuesta2018] = await Promise.all([
+    fetch("textos_diarios/textos_diarios_2017_final.json"),
+    fetch("textos_diarios/textos_diarios_2018.json"),
+  ]);
 
-  if (!respuesta.ok) {
-    throw new Error("No se encontró el archivo JSON.");
+  if (!respuesta2017.ok || !respuesta2018.ok) {
+    throw new Error("No se pudieron encontrar los archivos JSON.");
   }
 
-  const datos = await respuesta.json();
-  diasTextoDiario = datos.dias;
+  const [datos2017, datos2018] = await Promise.all([
+    respuesta2017.json(),
+    respuesta2018.json(),
+  ]);
+
+  diasTextoDiario = [...datos2017.dias, ...datos2018.dias];
 }
 
 function cargarTextoDiario() {
@@ -49,6 +54,16 @@ async function iniciarTextosDiarios() {
 
   try {
     await cargarDatosDiarios();
+
+    const parametros = new URLSearchParams(window.location.search);
+    const fechaEnlace = parametros.get("fecha");
+
+    if (
+      fechaEnlace &&
+      diasTextoDiario.some((dia) => dia.fecha === fechaEnlace)
+    ) {
+      fechaDiaria.value = fechaEnlace;
+    }
 
     fechaDiaria.addEventListener("change", cargarTextoDiario);
 

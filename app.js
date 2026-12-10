@@ -1,11 +1,13 @@
-
 const listaLibros = document.getElementById("listaLibros");
 const textoBiblia = document.getElementById("textoBiblia");
 const enlacesTextoDiario = document.getElementById("enlacesTextoDiario");
 
 // Archivos de datos
 const rutaBiblia = "biblia_completa.json";
-const rutaTextosDiarios = "textos_diarios/textos_diarios_2017_final.json";
+const rutasTextosDiarios = [
+  "textos_diarios/textos_diarios_2017_final.json",
+  "textos_diarios/textos_diarios_2018.json",
+];
 
 // Cargar cada JSON una sola vez
 let promesaBiblia = null;
@@ -30,46 +32,46 @@ const aliasLibros = {
   "2 tes": "2 Tesalonicenses",
   "2 tim": "2 Timoteo",
   "3 juan": "3 Juan",
-  "amos": "Amós",
-  "col": "Colosenses",
-  "dan": "Daniel",
-  "deut": "Deuteronomio",
-  "ecl": "Eclesiastés",
-  "efes": "Efesios",
-  "esd": "Esdras",
-  "ezeq": "Ezequiel",
-  "filip": "Filipenses",
-  "gal": "Gálatas",
-  "gen": "Génesis",
-  "hab": "Habacuc",
-  "heb": "Hebreos",
-  "hech": "Hechos",
-  "is": "Isaías",
-  "jer": "Jeremías",
-  "job": "Job",
-  "joel": "Joel",
-  "jon": "Jonás",
-  "jos": "Josué",
-  "juan": "Juan",
-  "juec": "Jueces",
-  "lev": "Levítico",
-  "luc": "Lucas",
-  "mal": "Malaquías",
-  "mar": "Marcos",
-  "mat": "Mateo",
-  "miq": "Miqueas",
-  "neh": "Nehemías",
-  "num": "Números",
-  "prov": "Proverbios",
-  "rev": "Apocalipsis",
-  "rom": "Romanos",
-  "rut": "Rut",
-  "sant": "Santiago",
-  "sl": "Salmos",
-  "tito": "Tito",
-  "zac": "Zacarías",
-  "ex": "Éxodo",
-  "jud": "Judas"
+  amos: "Amós",
+  col: "Colosenses",
+  dan: "Daniel",
+  deut: "Deuteronomio",
+  ecl: "Eclesiastés",
+  efes: "Efesios",
+  esd: "Esdras",
+  ezeq: "Ezequiel",
+  filip: "Filipenses",
+  gal: "Gálatas",
+  gen: "Génesis",
+  hab: "Habacuc",
+  heb: "Hebreos",
+  hech: "Hechos",
+  is: "Isaías",
+  jer: "Jeremías",
+  job: "Job",
+  joel: "Joel",
+  jon: "Jonás",
+  jos: "Josué",
+  juan: "Juan",
+  juec: "Jueces",
+  lev: "Levítico",
+  luc: "Lucas",
+  mal: "Malaquías",
+  mar: "Marcos",
+  mat: "Mateo",
+  miq: "Miqueas",
+  neh: "Nehemías",
+  num: "Números",
+  prov: "Proverbios",
+  rev: "Apocalipsis",
+  rom: "Romanos",
+  rut: "Rut",
+  sant: "Santiago",
+  sl: "Salmos",
+  tito: "Tito",
+  zac: "Zacarías",
+  ex: "Éxodo",
+  jud: "Judas",
 };
 
 function normalizarNombre(texto) {
@@ -94,7 +96,9 @@ async function obtenerBiblia() {
       })
       .then((datos) => {
         if (!datos.libros) {
-          throw new Error("El archivo de la Biblia no tiene el formato esperado.");
+          throw new Error(
+            "El archivo de la Biblia no tiene el formato esperado.",
+          );
         }
         return datos;
       })
@@ -110,19 +114,24 @@ async function obtenerBiblia() {
 // Obtener los textos diarios
 async function obtenerTextosDiarios() {
   if (!promesaTextosDiarios) {
-    promesaTextosDiarios = fetch(rutaTextosDiarios)
-      .then((respuesta) => {
+    promesaTextosDiarios = Promise.all(
+      rutasTextosDiarios.map(async (ruta) => {
+        const respuesta = await fetch(ruta);
+
         if (!respuesta.ok) {
-          throw new Error("No se encontró el JSON de textos diarios.");
+          throw new Error(`No se encontró el archivo: ${ruta}`);
         }
-        return respuesta.json();
-      })
-      .then((datos) => {
+
+        const datos = await respuesta.json();
+
         if (!Array.isArray(datos.dias)) {
-          throw new Error("El JSON de textos diarios no tiene el formato esperado.");
+          throw new Error(`El archivo ${ruta} no tiene el formato esperado.`);
         }
+
         return datos.dias;
-      })
+      }),
+    )
+      .then((resultados) => resultados.flat())
       .catch((error) => {
         promesaTextosDiarios = null;
         throw error;
@@ -135,7 +144,7 @@ async function obtenerTextosDiarios() {
 // Identificar el libro y capítulo de una referencia
 function identificarReferencia(referencia) {
   const coincidencia = String(referencia).match(
-    /^(.+?)\s+(\d+)(?:\s*:\s*\d+)?/
+    /^(.+?)\s+(\d+)(?:\s*:\s*\d+)?/,
   );
 
   if (!coincidencia) return null;
@@ -144,8 +153,7 @@ function identificarReferencia(referencia) {
   const nombreLibro = aliasLibros[abreviatura] || coincidencia[1];
 
   const libroEncontrado = biblia.find(
-    (libro) =>
-      normalizarNombre(libro.libro) === normalizarNombre(nombreLibro)
+    (libro) => normalizarNombre(libro.libro) === normalizarNombre(nombreLibro),
   );
 
   if (!libroEncontrado) return null;
@@ -158,7 +166,7 @@ function identificarReferencia(referencia) {
 
   return {
     libro: libroEncontrado.libro,
-    capitulo
+    capitulo,
   };
 }
 
@@ -170,8 +178,7 @@ async function mostrarEnlacesDiarios(libro, numero) {
   enlacesTextoDiario.innerHTML = "";
 
   const titulo = document.createElement("h3");
-  titulo.textContent =
-    `Textos diarios relacionados con ${libro.libro} ${numero}`;
+  titulo.textContent = `Textos diarios relacionados con ${libro.libro} ${numero}`;
 
   enlacesTextoDiario.appendChild(titulo);
 
@@ -184,27 +191,27 @@ async function mostrarEnlacesDiarios(libro, numero) {
     const coincidencias = [];
 
     dias.forEach((dia) => {
-      const referencias = [
-        ...(dia.referenciaPrincipal || []),
-        ...(dia.referencias || [])
-      ];
+      const referencias = dia.referenciaPrincipal || [];
 
       const encontradas = [
-        ...new Set(referencias.filter((referencia) => {
-          const resultado = identificarReferencia(referencia);
+        ...new Set(
+          referencias.filter((referencia) => {
+            const resultado = identificarReferencia(referencia);
 
-          return (
-            resultado &&
-            normalizarNombre(resultado.libro) === normalizarNombre(libro.libro) &&
-            resultado.capitulo === numero
-          );
-        }))
+            return (
+              resultado &&
+              normalizarNombre(resultado.libro) ===
+                normalizarNombre(libro.libro) &&
+              resultado.capitulo === numero
+            );
+          }),
+        ),
       ];
 
       if (encontradas.length > 0) {
         coincidencias.push({
           dia,
-          referencias: encontradas
+          referencias: encontradas,
         });
       }
     });
@@ -226,18 +233,15 @@ async function mostrarEnlacesDiarios(libro, numero) {
       const elemento = document.createElement("li");
       const enlace = document.createElement("a");
 
-      enlace.href =
-        `texto_diario.html?fecha=${encodeURIComponent(coincidencia.dia.fecha)}`;
+      enlace.href = `texto_diario.html?fecha=${encodeURIComponent(coincidencia.dia.fecha)}`;
 
-      enlace.textContent =
-        `${coincidencia.dia.fechaTexto} — ${coincidencia.referencias.join(", ")}`;
+      enlace.textContent = `${coincidencia.dia.fechaTexto} — ${coincidencia.referencias.join(", ")}`;
 
       elemento.appendChild(enlace);
       lista.appendChild(elemento);
     });
 
     enlacesTextoDiario.appendChild(lista);
-
   } catch (error) {
     console.error(error);
 
@@ -300,7 +304,6 @@ biblia.forEach((libro, indice) => {
         }
 
         await mostrarEnlacesDiarios(libro, numero);
-
       } catch (error) {
         console.error(error);
         textoBiblia.textContent =
