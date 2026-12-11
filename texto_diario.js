@@ -6,21 +6,36 @@ const contenidoDiario = document.getElementById("contenidoDiario");
 let diasTextoDiario = [];
 
 async function cargarDatosDiarios() {
-  const [respuesta2017, respuesta2018] = await Promise.all([
-    fetch("textos_diarios/textos_diarios_2017_final.json"),
-    fetch("textos_diarios/textos_diarios_2018.json"),
-  ]);
+  const [respuesta2017, respuesta2018, respuesta2019, respuesta2020] =
+    await Promise.all([
+      fetch("textos_diarios/textos_diarios_2017_final.json"),
+      fetch("textos_diarios/textos_diarios_2018.json"),
+      fetch("textos_diarios/textos_diarios_2019.json"),
+      fetch("textos_diarios/textos_diarios_2020.json"),
+    ]);
 
-  if (!respuesta2017.ok || !respuesta2018.ok) {
+  if (
+    !respuesta2017.ok ||
+    !respuesta2018.ok ||
+    !respuesta2019.ok ||
+    !respuesta2020.ok
+  ) {
     throw new Error("No se pudieron encontrar los archivos JSON.");
   }
 
-  const [datos2017, datos2018] = await Promise.all([
+  const [datos2017, datos2018, datos2019, datos2020] = await Promise.all([
     respuesta2017.json(),
     respuesta2018.json(),
+    respuesta2019.json(),
+    respuesta2020.json(),
   ]);
 
-  diasTextoDiario = [...datos2017.dias, ...datos2018.dias];
+  diasTextoDiario = [
+    ...datos2017.dias,
+    ...datos2018.dias,
+    ...datos2019.dias,
+    ...datos2020.dias,
+  ];
 }
 
 function cargarTextoDiario() {

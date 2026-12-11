@@ -7,6 +7,8 @@ const rutaBiblia = "biblia_completa.json";
 const rutasTextosDiarios = [
   "textos_diarios/textos_diarios_2017_final.json",
   "textos_diarios/textos_diarios_2018.json",
+  "textos_diarios/textos_diarios_2019.json",
+  "textos_diarios/textos_diarios_2020.json",
 ];
 
 // Cargar cada JSON una sola vez

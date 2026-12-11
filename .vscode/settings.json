@@ -9,5 +9,6 @@
     "**/fuente/nwt_S_extraido/**": true
   },
 
-  "htmlhint.exclude": ["**/fuente/nwt_S/**", "**/fuente/nwt_S_extraido/**"]
+  "htmlhint.exclude": ["**/fuente/nwt_S/**", "**/fuente/nwt_S_extraido/**"],
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }
