@@ -9,6 +9,13 @@ const rutasTextosDiarios = [
   "textos_diarios/textos_diarios_2018.json",
   "textos_diarios/textos_diarios_2019.json",
   "textos_diarios/textos_diarios_2020.json",
+  "textos_diarios/textos_diarios_2021.json",
+  "textos_diarios/textos_diarios_2022.json",
+  "textos_diarios/textos_diarios_2023.json",
+  "textos_diarios/textos_diarios_2024.json",
+  "textos_diarios/textos_diarios_2025.json",
+  "textos_diarios/textos_diarios_2026.json",
+  "textos_diarios/textos_diarios_2027.json",
 ];
 
 // Cargar cada JSON una sola vez
@@ -229,21 +236,46 @@ async function mostrarEnlacesDiarios(libro, numero) {
       return;
     }
 
-    const lista = document.createElement("ul");
+    const coincidenciasPorAnio = {};
 
     coincidencias.forEach((coincidencia) => {
-      const elemento = document.createElement("li");
-      const enlace = document.createElement("a");
+      const anio = coincidencia.dia.fecha.substring(0, 4);
 
-      enlace.href = `texto_diario.html?fecha=${encodeURIComponent(coincidencia.dia.fecha)}`;
+      if (!coincidenciasPorAnio[anio]) {
+        coincidenciasPorAnio[anio] = [];
+      }
 
-      enlace.textContent = `${coincidencia.dia.fechaTexto} — ${coincidencia.referencias.join(", ")}`;
-
-      elemento.appendChild(enlace);
-      lista.appendChild(elemento);
+      coincidenciasPorAnio[anio].push(coincidencia);
     });
 
-    enlacesTextoDiario.appendChild(lista);
+    Object.keys(coincidenciasPorAnio)
+      .sort((a, b) => Number(b) - Number(a))
+      .forEach((anio) => {
+        const grupo = document.createElement("details");
+        grupo.classList.add("grupo-anio");
+
+        const encabezado = document.createElement("summary");
+        encabezado.textContent = `${anio} (${coincidenciasPorAnio[anio].length} textos)`;
+
+        grupo.appendChild(encabezado);
+
+        const lista = document.createElement("ul");
+
+        coincidenciasPorAnio[anio].forEach((coincidencia) => {
+          const elemento = document.createElement("li");
+          const enlace = document.createElement("a");
+
+          enlace.href = `texto_diario.html?fecha=${encodeURIComponent(coincidencia.dia.fecha)}`;
+
+          enlace.textContent = `${coincidencia.dia.fechaTexto} — ${coincidencia.referencias.join(", ")}`;
+
+          elemento.appendChild(enlace);
+          lista.appendChild(elemento);
+        });
+
+        grupo.appendChild(lista);
+        enlacesTextoDiario.appendChild(grupo);
+      });
   } catch (error) {
     console.error(error);
 
@@ -254,7 +286,17 @@ async function mostrarEnlacesDiarios(libro, numero) {
 }
 
 // Crear la lista de libros
+
 biblia.forEach((libro, indice) => {
+  // Separador entre las Escrituras Hebreas y las Griegas
+  if (libro.libro === "Mateo") {
+    const separador = document.createElement("h3");
+    separador.textContent = "Escrituras Griegas";
+    separador.classList.add("separador-testamento");
+
+    listaLibros.appendChild(separador);
+  }
+
   const elemento = document.createElement("details");
 
   const titulo = document.createElement("summary");

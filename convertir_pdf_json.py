@@ -6,8 +6,8 @@ import calendar
 from pathlib import Path
 
 # CAMBIA ESTOS VALORES PARA CADA AÑO
-ANIO = 2021
-ARCHIVO_PDF = "../pdf_Textos_Diario/es21_S.pdf"
+ANIO = 2027
+ARCHIVO_PDF = "../pdf_Textos_Diario/es27_S.pdf"
 MESES = [
     "enero", "febrero", "marzo", "abril", "mayo", "junio",
     "julio", "agosto", "septiembre", "octubre", "noviembre",

@@ -6,28 +6,72 @@ const contenidoDiario = document.getElementById("contenidoDiario");
 let diasTextoDiario = [];
 
 async function cargarDatosDiarios() {
-  const [respuesta2017, respuesta2018, respuesta2019, respuesta2020] =
-    await Promise.all([
-      fetch("textos_diarios/textos_diarios_2017_final.json"),
-      fetch("textos_diarios/textos_diarios_2018.json"),
-      fetch("textos_diarios/textos_diarios_2019.json"),
-      fetch("textos_diarios/textos_diarios_2020.json"),
-    ]);
+  const [
+    respuesta2017,
+    respuesta2018,
+    respuesta2019,
+    respuesta2020,
+    respuesta2021,
+    respuesta2022,
+    respuesta2023,
+    respuesta2024,
+    respuesta2025,
+    respuesta2026,
+    respuesta2027,
+  ] = await Promise.all([
+    fetch("textos_diarios/textos_diarios_2017_final.json"),
+    fetch("textos_diarios/textos_diarios_2018.json"),
+    fetch("textos_diarios/textos_diarios_2019.json"),
+    fetch("textos_diarios/textos_diarios_2020.json"),
+    fetch("textos_diarios/textos_diarios_2021.json"),
+    fetch("textos_diarios/textos_diarios_2022.json"),
+    fetch("textos_diarios/textos_diarios_2023.json"),
+    fetch("textos_diarios/textos_diarios_2024.json"),
+    fetch("textos_diarios/textos_diarios_2025.json"),
+    fetch("textos_diarios/textos_diarios_2026.json"),
+    fetch("textos_diarios/textos_diarios_2027.json"),
+  ]);
 
   if (
     !respuesta2017.ok ||
     !respuesta2018.ok ||
     !respuesta2019.ok ||
-    !respuesta2020.ok
+    !respuesta2020.ok ||
+    !respuesta2021.ok ||
+    !respuesta2022.ok ||
+    !respuesta2023.ok ||
+    !respuesta2024.ok ||
+    !respuesta2025.ok ||
+    !respuesta2026.ok ||
+    !respuesta2027.ok
   ) {
     throw new Error("No se pudieron encontrar los archivos JSON.");
   }
 
-  const [datos2017, datos2018, datos2019, datos2020] = await Promise.all([
+  const [
+    datos2017,
+    datos2018,
+    datos2019,
+    datos2020,
+    datos2021,
+    datos2022,
+    datos2023,
+    datos2024,
+    datos2025,
+    datos2026,
+    datos2027,
+  ] = await Promise.all([
     respuesta2017.json(),
     respuesta2018.json(),
     respuesta2019.json(),
     respuesta2020.json(),
+    respuesta2021.json(),
+    respuesta2022.json(),
+    respuesta2023.json(),
+    respuesta2024.json(),
+    respuesta2025.json(),
+    respuesta2026.json(),
+    respuesta2027.json(),
   ]);
 
   diasTextoDiario = [
@@ -35,6 +79,13 @@ async function cargarDatosDiarios() {
     ...datos2018.dias,
     ...datos2019.dias,
     ...datos2020.dias,
+    ...datos2021.dias,
+    ...datos2022.dias,
+    ...datos2023.dias,
+    ...datos2024.dias,
+    ...datos2025.dias,
+    ...datos2026.dias,
+    ...datos2027.dias,
   ];
 }
 
