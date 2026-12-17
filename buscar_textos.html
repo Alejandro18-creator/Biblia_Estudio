@@ -1,0 +1,46 @@
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buscar textos diarios</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Buscar textos diarios</h1>
+      <p>Busca palabras en todos los años disponibles</p>
+    </header>
+
+    <main>
+      <section id="busquedaTextos">
+        <h2>Buscar por palabra o expresión</h2>
+
+        <div class="buscador-textos">
+          <input
+            type="search"
+            id="palabraBuscar"
+            placeholder="Ejemplo: predicación"
+            autocomplete="off"
+          />
+
+          <button id="btnBuscar" type="button">Buscar</button>
+        </div>
+
+        <p id="estadoBusqueda">
+          Escribe una palabra para comenzar la búsqueda.
+        </p>
+
+        <div id="resultadosBusqueda"></div>
+      </section>
+
+      <p>
+        <a href="index.html">Volver a la Biblia</a>
+      </p>
+    </main>
+
+    <script src="buscar_textos.js"></script>
+  </body>
+</html>

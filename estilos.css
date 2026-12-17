@@ -178,3 +178,144 @@ main:has(#textoDiario) > p {
   text-align: center;
   margin-top: 24px;
 }
+
+/* =================================
+   BUSCADOR DE TEXTOS DIARIOS
+================================= */
+
+main:has(#busquedaTextos) {
+  display: block;
+  width: min(950px, calc(100% - 32px));
+  margin: 35px auto;
+  padding: 0;
+}
+
+#busquedaTextos {
+  background: #fffdf8;
+  border: 1px solid #ded7c9;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 14px rgba(41, 40, 32, 0.06);
+}
+
+#busquedaTextos h2 {
+  margin-top: 0;
+  color: #514735;
+}
+
+.buscador-textos {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 14px;
+}
+
+#palabraBuscar {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #c9beaa;
+  border-radius: 8px;
+  background: #fff;
+  color: #292820;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+#palabraBuscar:focus {
+  border-color: #8b7654;
+  box-shadow: 0 0 0 3px rgba(139, 118, 84, 0.15);
+}
+
+#btnBuscar {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #786344;
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#btnBuscar:hover {
+  background: #5e4c34;
+}
+
+#btnBuscar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#estadoBusqueda {
+  color: #6c675d;
+  font-size: 14px;
+  margin: 16px 0;
+}
+
+.resultado-texto {
+  margin-top: 16px;
+  padding: 20px;
+  background: #faf7ef;
+  border: 1px solid #ded7c9;
+  border-left: 4px solid #a38a61;
+  border-radius: 8px;
+}
+
+.resultado-texto h3 {
+  margin: 0 0 8px;
+  color: #514735;
+  font-size: 19px;
+}
+
+.resultado-texto p {
+  line-height: 1.6;
+}
+
+.resultado-texto a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #745b36;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.resultado-texto a:hover {
+  text-decoration: underline;
+}
+
+#busquedaTextos + p {
+  text-align: center;
+  margin-top: 25px;
+}
+
+#busquedaTextos + p a {
+  color: #745b36;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#busquedaTextos + p a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  main:has(#busquedaTextos) {
+    width: calc(100% - 20px);
+    margin: 18px auto;
+  }
+
+  #busquedaTextos {
+    padding: 18px;
+  }
+
+  .buscador-textos {
+    flex-direction: column;
+  }
+
+  #btnBuscar {
+    width: 100%;
+  }
+}

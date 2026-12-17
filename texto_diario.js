@@ -89,8 +89,12 @@ async function cargarDatosDiarios() {
   ];
 }
 
+
 function cargarTextoDiario() {
   const fecha = fechaDiaria.value;
+
+  const parametros = new URLSearchParams(window.location.search);
+  const palabraBuscada = parametros.get("buscar") || "";
 
   const textoEncontrado = diasTextoDiario.find((dia) => dia.fecha === fecha);
 
@@ -102,18 +106,65 @@ function cargarTextoDiario() {
     return;
   }
 
+  function agregarTextoResaltado(elemento, texto) {
+    const palabra = palabraBuscada.trim();
+
+    if (!palabra) {
+      elemento.textContent = texto;
+      return;
+    }
+
+    const palabraSinAcentos = palabra
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "");
+
+const equivalencias = {
+  a: "[aáàäâ]",
+  e: "[eéèëê]",
+  i: "[iíìïî]",
+  o: "[oóòöô]",
+  u: "[uúùüû]",
+  n: "[nñ]",
+};
+
+const escaparRegex = (valor) =>
+  valor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const patron = [...palabraSinAcentos]
+  .map((letra) => equivalencias[letra] || escaparRegex(letra))
+  .join("");
+
+const expresion = new RegExp(`(${patron})`, "gi");
+
+    const partes = texto.split(expresion);
+
+    partes.forEach((parte) => {
+      if (
+  parte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() ===
+  palabraSinAcentos.toLowerCase()
+) {
+        const resaltado = document.createElement("mark");
+        resaltado.textContent = parte;
+        elemento.appendChild(resaltado);
+      } else {
+        elemento.appendChild(document.createTextNode(parte));
+      }
+    });
+  }
+
   const titulo = document.createElement("h3");
   titulo.textContent = textoEncontrado.fechaTexto;
   contenidoDiario.appendChild(titulo);
 
   const versiculo = document.createElement("p");
-  versiculo.textContent = textoEncontrado.textoBiblico;
+  agregarTextoResaltado(versiculo, textoEncontrado.textoBiblico);
   contenidoDiario.appendChild(versiculo);
 
   const explicacion = document.createElement("p");
-  explicacion.textContent = textoEncontrado.explicacion;
+  agregarTextoResaltado(explicacion, textoEncontrado.explicacion);
   contenidoDiario.appendChild(explicacion);
 }
+
 
 async function iniciarTextosDiarios() {
   contenidoDiario.textContent = "Cargando textos diarios...";
